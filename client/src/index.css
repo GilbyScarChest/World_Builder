@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Journal Theme Colors */
+  --color-paper: #FAF6EF;
+  --color-paper-dark: #E8E2D2;
+  --color-ink: #2E3238;
+  --color-ink-light: #6D6F73;
+
+  /* World Builder accent: Forest Green */
+  --color-leather: #215C3A;
+  --color-leather-light: #2E7D52;
+  --color-red-ink: #993333;
+
+  --color-background: #FAF6EF;
+  --color-foreground: #2E3238;
+
+  --color-card: #E8E2D2;
+  --color-card-foreground: #2E3238;
+
+  --color-popover: #FAF6EF;
+  --color-popover-foreground: #2E3238;
+
+  --color-primary: #215C3A;
+  --color-primary-foreground: #F5F0E8;
+
+  --color-secondary: #D4CABC;
+  --color-secondary-foreground: #2E3238;
+
+  --color-muted: #DDD8CE;
+  --color-muted-foreground: #6D6F73;
+
+  --color-accent: #E5DFD4;
+  --color-accent-foreground: #215C3A;
+
+  --color-destructive: #993333;
+  --color-destructive-foreground: #F5F0E8;
+
+  --color-border: #C4BBAD;
+  --color-input: #C4BBAD;
+  --color-ring: #215C3A;
+
+  --color-chart-1: #215C3A;
+  --color-chart-2: #2E7D52;
+  --color-chart-3: #3D8B8B;
+  --color-chart-4: #4A7D99;
+  --color-chart-5: #3D8B5C;
+
+  --font-heading: 'Architects Daughter', cursive;
+  --font-body: 'Lora', serif;
+  --font-hand: 'Architects Daughter', cursive;
+
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-body antialiased text-foreground;
+    background-color: #F2E8D5;
+    background-image: url("/map-texture.svg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-leather;
+  }
+}
+
+@layer utilities {
+  .paper-shadow {
+    box-shadow:
+      2px 3px 2px -1px rgba(0, 0, 0, 0.1),
+      0 1px 1px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .paper-card {
+    background-image: linear-gradient(to bottom right, #FAF6EF, #F5ECDF);
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .notebook-lines {
+    background-image: linear-gradient(#E5E0D5 1px, transparent 1px);
+    background-size: 100% 1.75rem;
+    line-height: 1.75rem;
+    background-attachment: local;
+  }
+
+  /* World Builder cover: Semi-transparent green overlay letting map texture show through */
+  .leather-cover {
+    background-color: rgba(26, 74, 46, 0.85);
+    background-image:
+      radial-gradient(circle at 50% 40%, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.3) 100%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leatherFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 0.5 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leatherFilter)' opacity='0.1'/%3E%3C/svg%3E");
+    box-shadow: inset 0 0 80px rgba(0,0,0,0.4);
+  }
+
+  .embossed-text {
+    color: rgba(0, 0, 0, 0.4);
+    text-shadow:
+      -1px -1px 1px rgba(0, 0, 0, 0.6),
+      1px 1px 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .embossed-button {
+    background: #1a5a35;
+    box-shadow:
+      inset 2px 2px 4px rgba(0, 0, 0, 0.4),
+      inset -2px -2px 4px rgba(255, 255, 255, 0.05),
+      0 1px 1px rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+  }
+
+  .notecard {
+    background-color: #ffffff !important;
+    background-image: linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px) !important;
+    background-size: 100% 1.5rem !important;
+    border: 1px solid #ddd !important;
+  }
+}

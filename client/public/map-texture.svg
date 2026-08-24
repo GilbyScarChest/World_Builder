@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <!-- Parchment noise texture -->
+    <filter id="paperNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" seed="2"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.08"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- Stain/age spots -->
+    <filter id="ageSpots" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0.03 0.05"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- Crease/fold lines filter -->
+    <filter id="creaseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.1" numOctaves="1" seed="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="discrete" tableValues="0 0 0 0 0 0.04 0"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Base parchment gradient -->
+  <rect width="1200" height="900" fill="#F2E8D5"/>
+  <rect width="1200" height="900" fill="url(#parchGrad)" opacity="1"/>
+  <radialGradient id="parchGrad" cx="45%" cy="40%" r="70%">
+    <stop offset="0%" stop-color="#F5ECDA"/>
+    <stop offset="50%" stop-color="#EDE0C8"/>
+    <stop offset="100%" stop-color="#E0D2B8"/>
+  </radialGradient>
+
+  <!-- Edge darkening vignette -->
+  <rect width="1200" height="900" fill="url(#vignette)" opacity="0.4"/>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="60%">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="70%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#8B7355"/>
+  </radialGradient>
+
+  <!-- Paper noise overlay -->
+  <rect width="1200" height="900" filter="url(#paperNoise)" fill="#6B5B3E"/>
+
+  <!-- Age spots -->
+  <rect width="1200" height="900" filter="url(#ageSpots)" fill="#5C4A2E"/>
+
+  <!-- Crease lines -->
+  <rect width="1200" height="900" filter="url(#creaseFilter)" fill="#4A3A20"/>
+
+  <!-- Faint grid lines (map grid) -->
+  <g stroke="#B8A88A" stroke-width="0.3" opacity="0.25">
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="0" y1="750" x2="1200" y2="750"/>
+    <line x1="200" y1="0" x2="200" y2="900"/>
+    <line x1="400" y1="0" x2="400" y2="900"/>
+    <line x1="600" y1="0" x2="600" y2="900"/>
+    <line x1="800" y1="0" x2="800" y2="900"/>
+    <line x1="1000" y1="0" x2="1000" y2="900"/>
+  </g>
+
+  <!-- Faint topographic/contour lines - continent-like shapes -->
+  <g fill="none" stroke="#C4AD8A" stroke-width="0.6" opacity="0.2">
+    <!-- Large landmass upper-right -->
+    <path d="M650,80 C700,60 780,55 850,75 C920,95 970,80 1020,100 C1070,120 1100,160 1090,220 C1080,280 1050,310 1000,340 C950,370 900,360 860,380 C820,400 800,370 750,350 C700,330 660,290 640,240 C620,190 630,140 650,80Z"/>
+    <!-- Inner contours -->
+    <path d="M690,120 C730,105 790,100 840,115 C890,130 930,120 970,140 C1010,160 1040,190 1030,240 C1020,280 1000,300 960,320 C920,340 880,330 850,345 C820,360 800,340 760,325 C720,310 700,280 685,240 C670,200 680,155 690,120Z"/>
+    <path d="M730,160 C760,148 800,145 835,155 C870,165 900,158 930,175 C960,192 975,215 968,250 C961,280 945,295 920,308 C895,320 870,312 850,320 C830,328 815,315 790,305 C765,295 748,270 740,245 C732,220 738,185 730,160Z"/>
+
+    <!-- Landmass center-left -->
+    <path d="M100,350 C140,320 200,310 270,330 C340,350 380,340 430,360 C480,380 510,420 500,470 C490,520 460,550 420,570 C380,590 340,580 300,590 C260,600 230,580 190,560 C150,540 120,500 110,450 C100,400 95,370 100,350Z"/>
+    <path d="M140,380 C175,355 225,348 280,365 C335,382 370,375 410,390 C450,405 470,435 462,475 C454,515 430,540 395,555 C360,570 330,562 295,570 C260,578 238,562 205,545 C172,528 148,498 140,455 C132,412 135,392 140,380Z"/>
+    <path d="M180,410 C205,392 240,387 285,400 C330,413 355,408 385,420 C415,432 430,455 424,485 C418,515 400,530 375,540 C350,550 325,545 298,550 C271,555 255,542 230,530 C205,518 185,495 180,460 C175,435 176,420 180,410Z"/>
+
+    <!-- Island chain bottom -->
+    <path d="M500,680 C530,660 570,655 610,670 C650,685 680,680 700,695 C720,710 725,735 710,755 C695,775 670,780 640,775 C610,770 580,775 550,765 C520,755 505,735 500,715 C495,695 498,685 500,680Z"/>
+    <path d="M520,700 C540,688 565,685 595,695 C625,705 645,702 660,712 C675,722 678,740 668,752 C658,764 640,768 620,764 C600,760 580,762 558,755 C536,748 524,735 520,720 C516,705 518,702 520,700Z"/>
+
+    <!-- Small island upper-left -->
+    <path d="M180,100 C200,85 230,80 255,90 C280,100 295,120 290,145 C285,170 265,180 240,178 C215,176 195,160 185,140 C175,120 176,108 180,100Z"/>
+    <path d="M198,115 C212,105 232,102 250,110 C268,118 278,132 274,150 C270,165 256,172 240,170 C224,168 210,157 204,142 C198,128 196,120 198,115Z"/>
+
+    <!-- Landmass lower-right -->
+    <path d="M850,550 C880,530 930,520 980,540 C1030,560 1060,555 1100,570 C1140,585 1160,620 1150,660 C1140,700 1110,720 1070,730 C1030,740 990,735 960,740 C930,745 910,730 880,715 C850,700 835,670 830,640 C825,610 835,575 850,550Z"/>
+    <path d="M880,575 C905,560 945,553 985,568 C1025,583 1050,578 1080,590 C1110,602 1125,630 1118,662 C1111,694 1088,710 1055,718 C1022,726 992,722 965,726 C938,730 922,718 898,705 C874,692 862,668 858,642 C854,616 862,590 880,575Z"/>
+  </g>
+
+  <!-- Additional contour details - mountain range style -->
+  <g fill="none" stroke="#C4AD8A" stroke-width="0.4" opacity="0.15">
+    <path d="M300,200 C320,190 350,185 380,195 C410,205 430,200 450,210"/>
+    <path d="M310,215 C328,207 352,203 378,211 C404,219 422,215 438,223"/>
+    <path d="M700,450 C720,440 745,435 770,445 C795,455 810,450 830,458"/>
+    <path d="M710,465 C728,457 748,453 770,460 C792,467 806,463 822,470"/>
+    <path d="M400,130 C430,120 470,118 510,128 C550,138 575,132 600,140"/>
+    <path d="M415,148 C442,139 475,137 510,145 C545,153 567,148 588,155"/>
+  </g>
+
+  <!-- Compass rose - bottom left corner -->
+  <g transform="translate(115, 790)" opacity="0.2">
+    <!-- Outer circle -->
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#8B7355" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="48" fill="none" stroke="#8B7355" stroke-width="0.6"/>
+
+    <!-- Degree tick marks -->
+    <g stroke="#8B7355" stroke-width="0.5">
+      <line x1="0" y1="-52" x2="0" y2="-46"/>
+      <line x1="52" y1="0" x2="46" y2="0"/>
+      <line x1="0" y1="52" x2="0" y2="46"/>
+      <line x1="-52" y1="0" x2="-46" y2="0"/>
+      <!-- 45-degree ticks -->
+      <line x1="36.8" y1="-36.8" x2="33" y2="-33"/>
+      <line x1="36.8" y1="36.8" x2="33" y2="33"/>
+      <line x1="-36.8" y1="36.8" x2="-33" y2="33"/>
+      <line x1="-36.8" y1="-36.8" x2="-33" y2="-33"/>
+    </g>
+
+    <!-- Cardinal points - main star (N/S/E/W) -->
+    <!-- North -->
+    <polygon points="0,-44 5,-12 0,-16 -5,-12" fill="#8B7355"/>
+    <polygon points="0,-44 -5,-12 0,-16 5,-12" fill="#A0906E"/>
+    <!-- South -->
+    <polygon points="0,44 5,12 0,16 -5,12" fill="#8B7355"/>
+    <polygon points="0,44 -5,12 0,16 5,12" fill="#A0906E"/>
+    <!-- East -->
+    <polygon points="44,0 12,5 16,0 12,-5" fill="#8B7355"/>
+    <polygon points="44,0 12,-5 16,0 12,5" fill="#A0906E"/>
+    <!-- West -->
+    <polygon points="-44,0 -12,5 -16,0 -12,-5" fill="#8B7355"/>
+    <polygon points="-44,0 -12,-5 -16,0 -12,5" fill="#A0906E"/>
+
+    <!-- Intercardinal points - smaller star (NE/SE/SW/NW) -->
+    <!-- NE -->
+    <polygon points="28,-28 6,-3 3,-6" fill="#A0906E"/>
+    <polygon points="28,-28 3,-6 6,-3" fill="#B8A88A"/>
+    <!-- SE -->
+    <polygon points="28,28 6,3 3,6" fill="#A0906E"/>
+    <polygon points="28,28 3,6 6,3" fill="#B8A88A"/>
+    <!-- SW -->
+    <polygon points="-28,28 -6,3 -3,6" fill="#A0906E"/>
+    <polygon points="-28,28 -3,6 -6,3" fill="#B8A88A"/>
+    <!-- NW -->
+    <polygon points="-28,-28 -6,-3 -3,-6" fill="#A0906E"/>
+    <polygon points="-28,-28 -3,-6 -6,-3" fill="#B8A88A"/>
+
+    <!-- Center circle -->
+    <circle cx="0" cy="0" r="4" fill="#A0906E" stroke="#8B7355" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="1.5" fill="#8B7355"/>
+
+    <!-- Cardinal labels -->
+    <text x="0" y="-56" text-anchor="middle" font-family="serif" font-size="9" fill="#8B7355" font-weight="bold">N</text>
+    <text x="58" y="3" text-anchor="middle" font-family="serif" font-size="8" fill="#8B7355">E</text>
+    <text x="0" y="62" text-anchor="middle" font-family="serif" font-size="8" fill="#8B7355">S</text>
+    <text x="-58" y="3" text-anchor="middle" font-family="serif" font-size="8" fill="#8B7355">W</text>
+  </g>
+
+  <!-- Faint border/frame -->
+  <rect x="8" y="8" width="1184" height="884" fill="none" stroke="#B8A88A" stroke-width="0.8" opacity="0.3" rx="2"/>
+  <rect x="14" y="14" width="1172" height="872" fill="none" stroke="#B8A88A" stroke-width="0.4" opacity="0.2" rx="1"/>
+
+  <!-- Scattered tiny dots (age spots/foxing) -->
+  <g fill="#A0906E" opacity="0.15">
+    <circle cx="120" cy="250" r="1.5"/>
+    <circle cx="340" cy="180" r="1"/>
+    <circle cx="560" cy="420" r="1.8"/>
+    <circle cx="780" cy="150" r="1.2"/>
+    <circle cx="920" cy="380" r="1.5"/>
+    <circle cx="150" cy="650" r="1"/>
+    <circle cx="450" cy="500" r="1.3"/>
+    <circle cx="700" cy="620" r="1"/>
+    <circle cx="1050" cy="250" r="1.5"/>
+    <circle cx="250" cy="780" r="1.2"/>
+    <circle cx="850" cy="700" r="1"/>
+    <circle cx="380" cy="70" r="1.4"/>
+    <circle cx="1100" cy="500" r="1.1"/>
+    <circle cx="80" cy="450" r="0.8"/>
+    <circle cx="630" cy="800" r="1.3"/>
+    <circle cx="950" cy="100" r="1"/>
+    <circle cx="500" cy="250" r="0.9"/>
+    <circle cx="1080" cy="750" r="1.2"/>
+  </g>
+</svg>
